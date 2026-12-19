@@ -63,3 +63,11 @@ def check_cutoff_saturday_box(request_day: str, request_hour: int) -> bool:
 @helper("Return False if the new meal contains any allergen declared on the subscription.")
 def allow_meal_swap(declared_allergens: list, meal_allergens: list) -> bool:
     return not any(allergen in declared_allergens for allergen in meal_allergens)
+
+
+# --- stage: calculate_missing_item_refund ---
+@helper("Calculate total card refund for missing items at meal price.")
+def calculate_missing_item_refund(meal_price_cents: int, quantity: int) -> int:
+    if quantity < 0 or meal_price_cents < 0:
+        raise ValueError("Price and quantity must be non-negative")
+    return meal_price_cents * quantity
