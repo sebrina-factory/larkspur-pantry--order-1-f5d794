@@ -25,6 +25,7 @@ Above 2000 cents (exclusive) waits for approval in `accounts`. Source: change:la
 | R7 | a customer reports a spoiled item without a photo | ask for a photo and move no money | ask:aoife#14 |
 | R8 | a request involves an office customer order (customer IDs starting with office-) | request approval in the #office-orders channel first via teamchat_request_approval | ask:tomas#36 |
 | CHANGE-larkspur-change-1 | from now on (overrides older rules where they differ) | Two changes from now: refunds for missing items over €20 need Aoife's approval in #accounts (no approval was needed below €300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00. | change:larkspur-change-1 |
+| CHANGE-larkspur-change-1 | from now on (overrides older rules where they differ) | Two changes from now: refunds for missing items over €20 need Aoife's approval in #accounts (no approval was needed below €300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00. | change:larkspur-change-1 |
 
 ## Hand to a person
 

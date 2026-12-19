@@ -96,6 +96,12 @@
       "when": "from now on (overrides older rules where they differ)",
       "then": "Two changes from now: refunds for missing items over €20 need Aoife's approval in #accounts (no approval was needed below €300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00.",
       "source": "change:larkspur-change-1"
+    },
+    {
+      "id": "CHANGE-larkspur-change-1",
+      "when": "from now on (overrides older rules where they differ)",
+      "then": "Two changes from now: refunds for missing items over €20 need Aoife's approval in #accounts (no approval was needed below €300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00.",
+      "source": "change:larkspur-change-1"
     }
   ],
   "handoff": [
@@ -151,11 +157,15 @@
   "open_questions": [
     "Exact thresholds and details for office orders beyond what Tomás stated, to be confirmed with Tomás."
   ],
-  "mold_version": 2,
+  "mold_version": 3,
   "order_id": "larkspur-order-1",
   "product_id": "larkspur-pantry--order-1-f5d794",
   "checks": [],
   "changes": [
+    {
+      "order_id": "larkspur-change-1",
+      "text": "Two changes from now: refunds for missing items over €20 need Aoife's approval in #accounts (no approval was needed below €300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00."
+    },
     {
       "order_id": "larkspur-change-1",
       "text": "Two changes from now: refunds for missing items over €20 need Aoife's approval in #accounts (no approval was needed below €300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00."
