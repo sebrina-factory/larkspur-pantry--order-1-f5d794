@@ -35,3 +35,25 @@ def check_cutoff_thursday_box(request_day: str, request_hour: int) -> bool:
         return request_hour < 18
     else:
         return False
+
+
+# --- stage: check_cutoff_saturday_box ---
+@helper("Return True if request is made before Thursday 18:00 for a Saturday delivery.")
+def check_cutoff_saturday_box(request_day: str, request_hour: int) -> bool:
+    days_order = {
+        "Monday": 1,
+        "Tuesday": 2,
+        "Wednesday": 3,
+        "Thursday": 4,
+        "Friday": 5,
+        "Saturday": 6,
+        "Sunday": 7,
+    }
+    req_day_num = days_order.get(request_day, 8)
+    cutoff_day_num = days_order["Thursday"]
+
+    if req_day_num < cutoff_day_num:
+        return True
+    if req_day_num == cutoff_day_num:
+        return request_hour < 18
+    return False
