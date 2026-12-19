@@ -17,3 +17,6 @@ def helper(doc: str) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
         HELPERS[fn.__name__] = {"fn": fn, "doc": doc}
         return fn
     return wrap
+
+import datetime  # noqa: E402,F401
+import math  # noqa: E402,F401
