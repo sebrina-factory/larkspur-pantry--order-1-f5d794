@@ -71,3 +71,9 @@ def calculate_missing_item_refund(meal_price_cents: int, quantity: int) -> int:
     if quantity < 0 or meal_price_cents < 0:
         raise ValueError("Price and quantity must be non-negative")
     return meal_price_cents * quantity
+
+
+# --- stage: is_office_customer ---
+@helper("Return True if customer ID starts with office-.")
+def is_office_customer(customer_id: str) -> bool:
+    return customer_id.startswith("office-")
