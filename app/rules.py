@@ -20,3 +20,18 @@ def helper(doc: str) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
 
 import datetime  # noqa: E402,F401
 import math  # noqa: E402,F401
+
+
+# --- stage: check_cutoff_thursday_box ---
+@helper("Return True if request is made before Tuesday 18:00 for a Thursday delivery.")
+def check_cutoff_thursday_box(request_day: str, request_hour: int) -> bool:
+    days_order = {"Monday": 1, "Tuesday": 2, "Wednesday": 3, "Thursday": 4, "Friday": 5, "Saturday": 6, "Sunday": 7}
+    req_day_num = days_order.get(request_day, 0)
+    cutoff_day_num = days_order["Tuesday"]
+
+    if req_day_num < cutoff_day_num:
+        return True
+    elif req_day_num == cutoff_day_num:
+        return request_hour < 18
+    else:
+        return False
