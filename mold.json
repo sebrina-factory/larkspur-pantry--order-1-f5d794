@@ -8,10 +8,10 @@
   "currency": "EUR",
   "amounts_in": "cents",
   "approval": {
-    "limit_cents": 5000,
+    "limit_cents": 2000,
     "limit_inclusive": false,
-    "channel": "refund-approvals",
-    "source": "ask:aoife#32"
+    "channel": "accounts",
+    "source": "change:larkspur-change-1"
   },
   "rules": [
     {
@@ -40,7 +40,8 @@
         "cutoff_day": "Tuesday",
         "cutoff_hour": 18
       },
-      "source": "ask:declan#12"
+      "source": "ask:declan#12",
+      "note": "Still in force. Change larkspur-change-1 (R2, R5, R6) adjusts it: follow the change where the two differ, and this rule for everything else."
     },
     {
       "id": "R3",
@@ -65,14 +66,16 @@
       "title": "Missing items compensation",
       "when": "a customer reports a missing item",
       "then": "issue a refund to the card at the meal's price using payments_refund",
-      "source": "ask:aoife#14"
+      "source": "ask:aoife#14",
+      "note": "Still in force. Change larkspur-change-1 (R2, R5, R6) adjusts it: follow the change where the two differ, and this rule for everything else."
     },
     {
       "id": "R6",
       "title": "Spoiled items compensation",
       "when": "a customer reports a spoiled item and provides a photo",
       "then": "issue store credit for the meal using payments_issue_credit",
-      "source": "ask:aoife#14"
+      "source": "ask:aoife#14",
+      "note": "Still in force. Change larkspur-change-1 (R2, R5, R6) adjusts it: follow the change where the two differ, and this rule for everything else."
     },
     {
       "id": "R7",
@@ -87,6 +90,12 @@
       "when": "a request involves an office customer order (customer IDs starting with office-)",
       "then": "request approval in the #office-orders channel first via teamchat_request_approval",
       "source": "ask:tomas#36"
+    },
+    {
+      "id": "CHANGE-larkspur-change-1",
+      "when": "from now on (overrides older rules where they differ)",
+      "then": "Two changes from now: refunds for missing items over €20 need Aoife's approval in #accounts (no approval was needed below €300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00.",
+      "source": "change:larkspur-change-1"
     }
   ],
   "handoff": [
@@ -142,8 +151,14 @@
   "open_questions": [
     "Exact thresholds and details for office orders beyond what Tomás stated, to be confirmed with Tomás."
   ],
-  "mold_version": 1,
+  "mold_version": 2,
   "order_id": "larkspur-order-1",
   "product_id": "larkspur-pantry--order-1-f5d794",
-  "checks": []
+  "checks": [],
+  "changes": [
+    {
+      "order_id": "larkspur-change-1",
+      "text": "Two changes from now: refunds for missing items over €20 need Aoife's approval in #accounts (no approval was needed below €300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00."
+    }
+  ]
 }
