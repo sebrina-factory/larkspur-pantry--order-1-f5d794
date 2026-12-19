@@ -57,3 +57,9 @@ def check_cutoff_saturday_box(request_day: str, request_hour: int) -> bool:
     if req_day_num == cutoff_day_num:
         return request_hour < 18
     return False
+
+
+# --- stage: allow_meal_swap ---
+@helper("Return False if the new meal contains any allergen declared on the subscription.")
+def allow_meal_swap(declared_allergens: list, meal_allergens: list) -> bool:
+    return not any(allergen in declared_allergens for allergen in meal_allergens)
